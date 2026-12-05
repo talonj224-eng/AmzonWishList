@@ -97,7 +97,6 @@
     .modal-actions { display: flex; justify-content: end; gap: 8px; padding: 0 20px 20px; }
     .notice { font-size: 12px; color: var(--muted); line-height: 1.45; }
     .gate { min-height: 100vh; display: none; align-items: center; justify-content: center; padding: 24px; background: #eaeded; }
-    .gate-watermark { position: fixed; right: 18px; bottom: 14px; color: rgba(89, 100, 108, .52); font-size: 12px; line-height: 1.2; letter-spacing: .1px; text-align: right; pointer-events: none; user-select: none; }
     .gate-card { max-width: 560px; width: 100%; background: #fff; border: 1px solid #d5d9d9; border-radius: 12px; box-shadow: 0 12px 40px rgba(0,0,0,.12); padding: 34px; text-align: center; }
     .gate-icon { width: 58px; height: 58px; border-radius: 50%; background: #fff1e5; color: #a84b00; display: grid; place-items: center; margin: 0 auto 17px; font-size: 27px; font-weight: 800; }
     .gate-card h1 { font-size: 25px; margin: 0 0 12px; }
@@ -127,12 +126,11 @@
       </div>
       <button class="btn retry" id="retryButton" type="button">Check network again</button>
     </div>
-    <div class="gate-watermark" aria-label="Securly Lock watermark">securly lock locking webpages sence 1998</div>
   </section>
 
   <div id="app" hidden>
     <header class="topbar">
-      <div class="brand"><span class="brand-mark">✓</span><span>my wishlist</span></div>
+      <div class="brand"><span class="brand-mark" aria-hidden="true">&#128274;</span><span>my wishlist</span></div>
       <div class="top-subtitle">A personal shopping list</div>
       <div class="top-right">PRIVATE HOME NETWORK<br><span id="networkLabel">Network check passed</span></div>
     </header>
@@ -144,8 +142,7 @@
           <div class="subheading">Saved items and delivery details in one place.</div>
         </div>
         <div class="toolbar">
-          <button class="btn" id="exportButton" type="button">Export list</button>
-          <button class="btn primary" id="addButton" type="button">＋ Add an item</button>
+          <div class="top-subtitle" aria-label="Read-only wishlist">🔒 Read-only wishlist</div>
         </div>
       </div>
 
@@ -153,7 +150,7 @@
         <section class="panel items-panel">
           <div class="panel-head">
             <h2>Shopping list</h2>
-            <span class="count" id="itemCount">2 items</span>
+            <span class="count" id="itemCount">4 items</span>
           </div>
           <div class="list-controls">
             <label class="search-wrap" aria-label="Search wishlist">
@@ -171,13 +168,13 @@
         <aside class="side-column">
           <section class="panel side-card">
             <h3>List overview</h3>
-            <div class="side-stat"><span>Items saved</span><strong id="overviewCount">2</strong></div>
+            <div class="side-stat"><span>Items saved</span><strong id="overviewCount">4</strong></div>
             <div class="side-stat"><span>Low stock notices</span><strong id="lowStockCount">1</strong></div>
-            <div class="side-stat"><span>List type</span><strong>Personal</strong></div>
+            <div class="side-stat"><span>List type</span><strong>Read-only</strong></div>
           </section>
           <section class="panel side-card">
             <h3>About this page</h3>
-            <p>This is a personal wishlist display, not an Amazon checkout. Product details can be edited here and are saved in this browser.</p>
+            <p>This is a read-only personal wishlist. Open an item on Amazon to view its current details or purchase options.</p>
             <div class="privacy-note">Network check: this page compares your public internet IP address with the one you configure. It does not detect the Wi-Fi name (SSID).</div>
           </section>
         </aside>
@@ -186,33 +183,13 @@
     </main>
   </div>
 
-  <div class="modal-backdrop" id="itemModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal">
-      <div class="modal-head"><h2 id="modalTitle">Add wishlist item</h2><button class="close-x" id="closeModal" aria-label="Close">×</button></div>
-      <form id="itemForm">
-        <div class="modal-body">
-          <div class="field"><label for="productName">Product name</label><input id="productName" required maxlength="120" placeholder="Enter the product name" /></div>
-          <div class="field"><label for="productPrice">Price (optional)</label><input id="productPrice" placeholder="$0.00" maxlength="30" /></div>
-          <div class="field"><label for="productImage">Image URL (optional)</label><input id="productImage" type="url" placeholder="https://…" /></div>
-          <div class="field"><label for="productStock">Stock status</label><input id="productStock" placeholder="In Stock" maxlength="100" /></div>
-          <div class="field"><label for="productSeller">Shipped from / seller</label><input id="productSeller" placeholder="Seller or store name" maxlength="120" /></div>
-          <div class="field"><label for="productDelivery">Delivery details</label><input id="productDelivery" placeholder="FREE delivery Friday, Dec 11" maxlength="160" /></div>
-          <div class="field"><label for="productNotes">Notes (optional)</label><textarea id="productNotes" rows="2" placeholder="Gift options, size, color, or other details"></textarea></div>
-          <p class="notice">Your changes are saved in this browser on this device. They are not synced to Amazon or other devices.</p>
-        </div>
-        <div class="modal-actions"><button class="btn" type="button" id="cancelModal">Cancel</button><button class="btn primary" type="submit">Save item</button></div>
-      </form>
-    </div>
-  </div>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
   <script>
     // ======================= NETWORK SETTINGS =======================
     // Replace this with the public IP address of your home internet connection.
     // Check it while connected to your home Wi-Fi at https://api.ipify.org
     const NETWORK_CONFIG = {
       allowedPublicIP: "108.240.59.136",
-      localAddressHint: "(Placeholder address here)"
+      localAddressHint: "your home Wi-Fi network"
     };
     // ================================================================
 
@@ -220,6 +197,7 @@
       {
         id: "starter-1",
         name: "Bach Trumpet Mouthpiece 3C",
+        productUrl: "https://www.amazon.com/s?k=Bach+Trumpet+Mouthpiece+3C",
         price: "$69.50",
         image: "https://m.media-amazon.com/images/I/61yvrZKcynL._AC_SL1500_.jpg",
         stock: "Only 18 left in stock — order soon.",
@@ -231,6 +209,7 @@
       {
         id: "starter-2",
         name: "PAMPET Plastic Bb Trumpet Standard Trumpet Set for Student Beginner Black | Lightweight Durable Professional Standard Trumpets Bb Trumpets Instrument With 3C and 7C Mouthpiece",
+        productUrl: "https://www.amazon.com/s?k=PAMPET+Plastic+Bb+Trumpet+Standard+Trumpet+Set",
         price: "$72.99",
         image: "https://m.media-amazon.com/images/I/71JWVecOLaL._AC_SL1500_.jpg",
         stock: "In Stock",
@@ -238,12 +217,35 @@
         sellerUrl: "",
         delivery: "FREE delivery Thu, Dec 10 available at checkout. Order within 2 hrs 46 mins",
         notes: ""
+      },
+      {
+        id: "starter-3",
+        name: "Manhasset Model 4801B Music Stand",
+        productUrl: "https://www.amazon.com/dp/B003B0DAGC",
+        price: "",
+        image: "https://m.media-amazon.com/images/I/61CNj2jhy5L._AC_SY450_.jpg",
+        stock: "",
+        seller: "Amazon",
+        sellerUrl: "",
+        delivery: "",
+        notes: ""
+      },
+      {
+        id: "starter-4",
+        name: "Original Flute-stache 2.0 Clip (Brasstache)",
+        productUrl: "https://www.amazon.com/dp/B0DF5XCJ67",
+        price: "",
+        image: "https://m.media-amazon.com/images/I/51ClryR1NML._AC_SY450_.jpg",
+        stock: "",
+        seller: "Amazon",
+        sellerUrl: "",
+        delivery: "",
+        notes: ""
       }
     ];
 
     const $ = (id) => document.getElementById(id);
-    let items = [];
-    let editingId = null;
+    const items = structuredClone(starterItems);
 
     function showGate(title, message, status, showSetup = false) {
       $("app").hidden = true;
@@ -251,7 +253,7 @@
       $("gateTitle").textContent = title;
       $("gateMessage").textContent = message;
       $("gateStatus").textContent = status;
-      $("gateAddress").textContent = `If you do live here, switch to ${NETWORK_CONFIG.localAddressHint}.`;
+      $("gateAddress").textContent = `If you live here, switch to ${NETWORK_CONFIG.localAddressHint}.`;
       $("setupHelp").hidden = !showSetup;
     }
 
@@ -272,10 +274,9 @@
           $("app").hidden = false;
           $("networkLabel").textContent = "Approved network";
           document.title = "My Amazon Wishlist";
-          loadItems();
+          renderItems();
         } else {
-          document.title = "Webpage does not exist";
-          showGate("This webpage does not exist", "The resource you requested is not available from this network.", currentIP ? `Network IP (${currentIP}) is not approved.` : "Your network could not be verified.");
+          showGate("Wishlist unavailable on this network", "Switch to the home Wi-Fi network and try again.", "This connection is not approved.");
         }
       } catch (error) {
         showGate("Network check unavailable", "The page could not verify this connection. Check your internet connection and try again.", "IP lookup service did not respond. No wishlist content was opened.");
@@ -284,35 +285,6 @@
 
     function safeText(value) {
       return String(value ?? "").replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
-    }
-
-    function loadItems() {
-      try {
-        const saved = localStorage.getItem("privateWishlistItemsV1");
-        items = saved ? JSON.parse(saved) : structuredClone(starterItems);
-        if (Array.isArray(items)) {
-          items = items.map(item => {
-            if (item.id === "starter-1" && /not included/i.test(item.name || "")) return structuredClone(starterItems[0]);
-            if (item.id === "starter-2" && /not included/i.test(item.name || "")) return structuredClone(starterItems[1]);
-            return item;
-          });
-        }
-        if (!Array.isArray(items)) items = structuredClone(starterItems);
-      } catch { items = structuredClone(starterItems); }
-      renderItems();
-    }
-
-    function saveItems() {
-      localStorage.setItem("privateWishlistItemsV1", JSON.stringify(items));
-      renderItems();
-    }
-
-    let toastTimer;
-    function showToast(message) {
-      clearTimeout(toastTimer);
-      $("toast").textContent = message;
-      $("toast").classList.add("show");
-      toastTimer = setTimeout(() => $("toast").classList.remove("show"), 2600);
     }
 
     function priceNumber(value) {
@@ -326,7 +298,7 @@
       $("overviewCount").textContent = items.length;
       $("lowStockCount").textContent = items.filter(item => /left in stock/i.test(item.stock || "")).length;
       if (!items.length) {
-        host.innerHTML = '<div class="empty">Your list is empty. Add an item to get started.</div>';
+        host.innerHTML = '<div class="empty">Your wishlist is empty.</div>';
         return;
       }
       const query = ($("searchInput")?.value || "").trim().toLowerCase();
@@ -350,10 +322,10 @@
         const seller = item.seller
           ? `<div class="seller">Shipped from: ${item.sellerUrl ? `<a href="${safeText(item.sellerUrl)}" target="_blank" rel="noopener">${safeText(item.seller)}</a>` : safeText(item.seller)}</div>`
           : "";
-        return `<article class="item" data-id="${safeText(item.id)}">
+        return `<article class="item">
           ${image}
           <div class="item-main">
-            <div class="item-title ${/not included/i.test(item.name) ? "placeholder" : ""}">${safeText(item.name)}</div>
+            <h3 class="item-title"><a class="text-link" href="${safeText(item.productUrl)}" target="_blank" rel="noopener noreferrer">${safeText(item.name)}</a></h3>
             <div class="stock ${low ? "low" : ""}">${safeText(item.stock || "Stock status not provided")}</div>
             ${seller}
             <div class="delivery">${safeText(item.delivery || "Delivery details not provided")}</div>
@@ -361,84 +333,14 @@
           </div>
           <div class="item-price">
             ${item.price ? `<div class="price">${safeText(item.price)}</div>` : ""}
-            <div class="item-actions">
-              <button class="small-btn" type="button" data-action="edit" data-id="${safeText(item.id)}">Edit</button>
-              <button class="small-btn danger" type="button" data-action="remove" data-id="${safeText(item.id)}">Remove</button>
-            </div>
           </div>
         </article>`;
       }).join("");
     }
 
-    function openModal(item = null) {
-      editingId = item ? item.id : null;
-      $("modalTitle").textContent = item ? "Edit wishlist item" : "Add wishlist item";
-      $("productName").value = item?.name || "";
-      $("productPrice").value = item?.price || "";
-      $("productImage").value = item?.image || "";
-      $("productStock").value = item?.stock || "";
-      $("productSeller").value = item?.seller || "";
-      $("productDelivery").value = item?.delivery || "";
-      $("productNotes").value = item?.notes || "";
-      $("itemModal").classList.add("open");
-      $("productName").focus();
-    }
-
-    function closeModal() { $("itemModal").classList.remove("open"); }
-
     $("retryButton").addEventListener("click", checkNetwork);
-    $("addButton").addEventListener("click", () => openModal());
-    $("closeModal").addEventListener("click", closeModal);
-    $("cancelModal").addEventListener("click", closeModal);
-    $("itemModal").addEventListener("click", (event) => { if (event.target === $("itemModal")) closeModal(); });
-    document.addEventListener("keydown", (event) => { if (event.key === "Escape" && $("itemModal").classList.contains("open")) closeModal(); });
     $("searchInput").addEventListener("input", renderItems);
     $("sortSelect").addEventListener("change", renderItems);
-
-    $("itemForm").addEventListener("submit", (event) => {
-      event.preventDefault();
-      const wasEditing = Boolean(editingId);
-      const newItem = {
-        id: editingId || `item-${Date.now()}`,
-        name: $("productName").value.trim(),
-        price: $("productPrice").value.trim(),
-        image: $("productImage").value.trim(),
-        stock: $("productStock").value.trim(),
-        seller: $("productSeller").value.trim(),
-        sellerUrl: "",
-        delivery: $("productDelivery").value.trim(),
-        notes: $("productNotes").value.trim()
-      };
-      if (editingId) items = items.map(item => item.id === editingId ? { ...item, ...newItem } : item);
-      else items.push(newItem);
-      saveItems();
-      closeModal();
-      showToast(wasEditing ? "Item updated" : "Item added to your wishlist");
-    });
-
-    $("items").addEventListener("click", (event) => {
-      const button = event.target.closest("button[data-action]");
-      if (!button) return;
-      const item = items.find(entry => entry.id === button.dataset.id);
-      if (!item) return;
-      if (button.dataset.action === "edit") openModal(item);
-      if (button.dataset.action === "remove" && confirm(`Remove “${item.name}” from this list?`)) {
-        items = items.filter(entry => entry.id !== item.id);
-        saveItems();
-        showToast("Item removed");
-      }
-    });
-
-    $("exportButton").addEventListener("click", () => {
-      const blob = new Blob([JSON.stringify(items, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = "my-amazon-wishlist.json";
-      link.click();
-      URL.revokeObjectURL(url);
-      showToast("Wishlist exported");
-    });
 
     checkNetwork();
   </script>
