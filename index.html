@@ -4,37 +4,42 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#131921" />
-  <title>My Amazon Wishlist</title>
+  <title>My Wishlist</title>
   <style>
     :root {
-      --navy: #131921;
-      --navy2: #232f3e;
-      --orange: #febd69;
-      --orange-dark: #f3a847;
-      --blue: #007185;
-      --ink: #17202a;
-      --muted: #5f6b76;
-      --line: #d5d9d9;
+      --navy: #111827;
+      --navy2: #1f2937;
+      --orange: #f7b955;
+      --orange-dark: #e29a2d;
+      --blue: #2563eb;
+      --ink: #172033;
+      --muted: #667085;
+      --line: #e7eaf0;
       --paper: #ffffff;
-      --page: #eaeded;
+      --page: #f3f5f9;
       --green: #067d62;
       --red: #b12704;
-      --shadow: 0 2px 8px rgba(15, 23, 42, .08);
+      --shadow: 0 12px 34px rgba(15, 23, 42, .08);
     }
     * { box-sizing: border-box; }
     html { min-height: 100%; background: var(--page); }
-    body { margin: 0; color: var(--ink); font-family: Arial, Helvetica, sans-serif; background: var(--page); }
+    body { margin: 0; color: var(--ink); font-family: Inter, "Segoe UI", Arial, sans-serif; background:
+      radial-gradient(circle at 12% 8%, rgba(37,99,235,.08), transparent 24rem),
+      radial-gradient(circle at 88% 18%, rgba(247,185,85,.10), transparent 20rem),
+      var(--page); }
     button, input, textarea { font: inherit; }
     button { cursor: pointer; }
-    .topbar { position: sticky; top: 0; z-index: 5; min-height: 66px; display: flex; align-items: center; gap: 24px; padding: 12px clamp(16px, 4vw, 48px); background: var(--navy); color: white; box-shadow: 0 2px 12px rgba(15,23,42,.12); }
-    .brand { display: flex; align-items: center; gap: 9px; font-weight: 800; font-size: 22px; letter-spacing: -.7px; white-space: nowrap; }
-    .brand-mark { width: 29px; height: 29px; border-radius: 7px; display: grid; place-items: center; color: var(--navy); background: var(--orange); font-size: 17px; }
+    .topbar { position: sticky; top: 0; z-index: 5; min-height: 76px; display: flex; align-items: center; gap: 24px; padding: 12px clamp(16px, 4vw, 48px); background: rgba(17,24,39,.94); backdrop-filter: blur(16px); color: white; border-bottom: 1px solid rgba(255,255,255,.08); box-shadow: 0 12px 32px rgba(15,23,42,.16); }
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 800; font-size: 21px; letter-spacing: -.5px; white-space: nowrap; }
+    .brand-mark { width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; color: var(--navy); background: linear-gradient(145deg, #ffd994, var(--orange)); box-shadow: 0 7px 16px rgba(247,185,85,.22); font-size: 16px; }
     .top-subtitle { color: #d5d9d9; font-size: 13px; }
     .top-right { margin-left: auto; color: #d5d9d9; font-size: 12px; text-align: right; }
     .page-wrap { max-width: 1180px; margin: 28px auto 60px; padding: 0 20px; }
+    .heading-row { position: relative; overflow: hidden; padding: 28px 30px; border: 1px solid rgba(255,255,255,.9); border-radius: 22px; background: linear-gradient(135deg, rgba(255,255,255,.96), rgba(248,250,252,.92)); box-shadow: 0 16px 40px rgba(15,23,42,.09); }
+    .heading-row::after { content: ""; position: absolute; width: 180px; height: 180px; right: -70px; top: -110px; border-radius: 50%; background: radial-gradient(circle, rgba(37,99,235,.12), rgba(37,99,235,0)); }
     .heading-row { display: flex; gap: 18px; justify-content: space-between; align-items: end; margin-bottom: 18px; }
-    h1 { font-size: clamp(25px, 4vw, 34px); letter-spacing: -.8px; margin: 0 0 6px; }
-    .subheading { color: var(--muted); font-size: 14px; }
+    h1 { font-size: clamp(28px, 4vw, 38px); letter-spacing: -1.2px; margin: 0 0 7px; }
+    .subheading { color: var(--muted); font-size: 14px; line-height: 1.5; }
     .toolbar { display: flex; flex-wrap: wrap; gap: 9px; }
     .btn { border: 1px solid #a6a6a6; border-radius: 20px; padding: 9px 15px; color: #111; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.06); font-size: 13px; font-weight: 700; transition: background .16s, border-color .16s, transform .16s; }
     .btn:hover { background: #f7fafa; }
@@ -43,23 +48,26 @@
     .btn.primary { background: #ffd814; border-color: #fcd200; }
     .btn.primary:hover { background: #f7ca00; }
     .btn.danger { color: #8f1d0b; }
+    .toolbar .top-subtitle { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border: 1px solid #e5e7eb; border-radius: 999px; background: #f8fafc; color: #667085; font-weight: 700; white-space: nowrap; }
     .content-grid { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 18px; align-items: start; }
-    .panel { background: var(--paper); border: 1px solid #e1e4e4; border-radius: 14px; box-shadow: var(--shadow); }
+    .panel { background: rgba(255,255,255,.96); border: 1px solid rgba(226,232,240,.9); border-radius: 18px; box-shadow: 0 10px 32px rgba(15,23,42,.075); }
     .items-panel { overflow: hidden; }
-    .panel-head { padding: 17px 20px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+    .panel-head { padding: 20px 22px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 12px; align-items: center; }
     .panel-head h2 { margin: 0; font-size: 19px; }
     .count { color: var(--muted); font-size: 13px; }
-    .item { display: grid; grid-template-columns: 132px minmax(0, 1fr) 125px; gap: 18px; padding: 20px; border-bottom: 1px solid #e7eaea; transition: background .16s; }
-    .item:hover { background: #fbfcfc; }
+    .item { display: grid; grid-template-columns: 132px minmax(0, 1fr) 125px; gap: 18px; margin: 14px; padding: 16px; border: 1px solid #edf0f4; border-radius: 14px; background: #fff; box-shadow: 0 5px 18px rgba(15,23,42,.045); transition: border-color .18s, box-shadow .18s, transform .18s; }
+    .item:hover { border-color: #dbe4f2; box-shadow: 0 12px 28px rgba(15,23,42,.09); transform: translateY(-2px); }
     .item:last-child { border-bottom: 0; }
-    .product-image { width: 132px; height: 132px; border: 1px solid #eaeded; border-radius: 8px; background: #f7f8f8; display: grid; place-items: center; overflow: hidden; color: #7b858b; text-align: center; padding: 12px; font-size: 12px; }
+    .product-image { width: 132px; height: 132px; border: 1px solid #eaeded; border-radius: 12px; background: linear-gradient(145deg, #f7f8f8, #edf1f2); display: grid; place-items: center; overflow: hidden; color: #7b858b; text-align: center; padding: 12px; font-size: 12px; }
     .product-image img { width: 100%; height: 100%; object-fit: contain; }
     .item-title { margin: 1px 0 8px; font-size: 17px; line-height: 1.35; font-weight: 700; }
     .item-title.placeholder { color: #53616a; font-weight: 600; }
     .stock { color: var(--green); font-size: 13px; font-weight: 700; margin-bottom: 7px; }
     .stock.low { color: var(--red); }
     .seller, .delivery, .gift { color: #333; font-size: 13px; line-height: 1.55; margin: 3px 0; }
-    .seller a, .text-link { color: var(--blue); text-decoration: none; }
+    .seller a, .text-link { color: #1d4ed8; text-decoration: none; }
+    .text-link { transition: color .16s; }
+    .text-link:hover { color: #1e40af; }
     .seller a:hover, .text-link:hover { text-decoration: underline; }
     .delivery strong { color: #111; }
     .item-price { text-align: right; }
@@ -68,15 +76,19 @@
     .small-btn { border: 1px solid #adb1b8; border-radius: 16px; background: white; padding: 7px 9px; font-size: 12px; transition: background .16s, border-color .16s; }
     .small-btn:hover { background: #f3f5f5; }
     .small-btn.danger:hover { color: #8f1d0b; border-color: #cf8a7a; background: #fff7f5; }
-    .list-controls { display: grid; grid-template-columns: minmax(180px, 1fr) auto; gap: 10px; padding: 13px 20px; border-bottom: 1px solid #edf0f0; background: #fafbfb; }
+    .list-controls { display: grid; grid-template-columns: minmax(180px, 1fr) auto; gap: 10px; padding: 14px 22px; border-bottom: 1px solid #edf0f0; background: linear-gradient(180deg, #fafbfc, #f7f9fb); }
     .search-wrap { position: relative; }
     .search-wrap::before { content: "⌕"; position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #7a858c; font-size: 17px; pointer-events: none; }
-    .search-input, .sort-select { min-height: 38px; border: 1px solid #b8c0c4; border-radius: 8px; background: white; color: #222; font-size: 13px; }
+    .search-input, .sort-select { min-height: 42px; border: 1px solid #d8dde5; border-radius: 10px; background: white; color: #222; font-size: 13px; box-shadow: 0 1px 2px rgba(15,23,42,.03); }
     .search-input { width: 100%; padding: 8px 12px 8px 36px; }
     .sort-select { padding: 8px 34px 8px 10px; }
     .toast { position: fixed; right: 22px; bottom: 22px; z-index: 20; max-width: 340px; padding: 12px 16px; border-radius: 9px; background: #17202a; color: white; box-shadow: 0 10px 30px rgba(15,23,42,.22); font-size: 13px; opacity: 0; transform: translateY(10px); pointer-events: none; transition: opacity .2s, transform .2s; }
     .toast.show { opacity: 1; transform: translateY(0); }
-    .side-card { padding: 18px; margin-bottom: 15px; }
+    .side-card { padding: 20px; margin-bottom: 15px; }
+    .price-summary { background: linear-gradient(145deg, #fff8e8, #fffdfa); border-color: #efdfbd; }
+    .total-row { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin-top: 8px; }
+    .total-label { color: var(--muted); font-size: 12px; }
+    .price-total { color: #111827; font-size: 32px; line-height: 1; font-weight: 850; letter-spacing: -1.2px; }
     .side-card h3 { font-size: 15px; margin: 0 0 12px; }
     .side-card p { color: var(--muted); font-size: 13px; line-height: 1.5; margin: 0; }
     .side-stat { display: flex; justify-content: space-between; padding: 8px 0; font-size: 13px; border-bottom: 1px solid #edf0f0; }
@@ -138,8 +150,8 @@
     <main class="page-wrap">
       <div class="heading-row">
         <div>
-          <h1>My Amazon Wishlist</h1>
-          <div class="subheading">Saved items and delivery details in one place.</div>
+          <h1>My Wishlist</h1>
+          <div class="subheading">Saved favorites, prices, and delivery details in one place.</div>
         </div>
         <div class="toolbar">
           <div class="top-subtitle" aria-label="Read-only wishlist">🔒 Read-only wishlist</div>
@@ -166,6 +178,14 @@
         </section>
 
         <aside class="side-column">
+          <section class="panel side-card price-summary">
+            <h3>Wishlist value</h3>
+            <div class="total-row">
+              <span class="total-label">Known-item total</span>
+              <strong class="price-total" id="priceTotal">$913.48</strong>
+            </div>
+            <div class="side-stat"><span>Items with prices</span><strong id="pricedCount">4</strong></div>
+          </section>
           <section class="panel side-card">
             <h3>List overview</h3>
             <div class="side-stat"><span>Items saved</span><strong id="overviewCount">4</strong></div>
@@ -174,7 +194,7 @@
           </section>
           <section class="panel side-card">
             <h3>About this page</h3>
-            <p>This is a read-only personal wishlist. Open an item on Amazon to view its current details or purchase options.</p>
+            <p>This is a read-only personal wishlist. Open an item to view its current details or purchase options.</p>
             <div class="privacy-note">Network check: this page compares your public internet IP address with the one you configure. It does not detect the Wi-Fi name (SSID).</div>
           </section>
         </aside>
@@ -222,7 +242,7 @@
         id: "starter-3",
         name: "Manhasset Model 4801B Music Stand",
         productUrl: "https://www.amazon.com/dp/B003B0DAGC",
-        price: "",
+        price: "$71.99",
         image: "https://m.media-amazon.com/images/I/61CNj2jhy5L._AC_SY450_.jpg",
         stock: "",
         seller: "Amazon",
@@ -231,16 +251,16 @@
         notes: ""
       },
       {
-        id: "starter-4",
-        name: "Original Flute-stache 2.0 Clip (Brasstache)",
-        productUrl: "https://www.amazon.com/dp/B0DF5XCJ67",
-        price: "",
-        image: "https://m.media-amazon.com/images/I/51ClryR1NML._AC_SY450_.jpg",
-        stock: "",
-        seller: "Amazon",
-        sellerUrl: "",
+        id: "starter-5",
+        name: "Apple MacBook Neo - 13-inch Laptop - A18 Pro Chip with 6-Core CPU and 5-Core GPU - 8GB Memory - 256GB SSD - Indigo",
+        productUrl: "https://www.bestbuy.com/product/apple-macbook-neo-13-inch-laptop-a18-pro-chip-with-6core-cpu-and-5core-gpu-8gb-memory-256gb-ssd-indigo/JJGCQYXRYZ",
+        price: "$699.00",
+        image: "https://pisces.bbystatic.com/image2/BestBuy_US/images/products/4a7b5078-44aa-4bec-91d1-a2d3b0ad6b86.jpg;maxHeight=1920;maxWidth=900?format=webp",
+        stock: "In Stock",
+        seller: "Best Buy",
+        sellerUrl: "https://www.bestbuy.com/",
         delivery: "",
-        notes: ""
+        notes: "Indigo"
       }
     ];
 
@@ -273,7 +293,7 @@
           $("gate").style.display = "none";
           $("app").hidden = false;
           $("networkLabel").textContent = "Approved network";
-          document.title = "My Amazon Wishlist";
+          document.title = "My Wishlist";
           renderItems();
         } else {
           showGate("Wishlist unavailable on this network", "Switch to the home Wi-Fi network and try again.", "This connection is not approved.");
@@ -297,6 +317,10 @@
       $("itemCount").textContent = `${items.length} ${items.length === 1 ? "item" : "items"}`;
       $("overviewCount").textContent = items.length;
       $("lowStockCount").textContent = items.filter(item => /left in stock/i.test(item.stock || "")).length;
+      const pricedItems = items.filter(item => priceNumber(item.price) !== Number.MAX_SAFE_INTEGER);
+      const total = pricedItems.reduce((sum, item) => sum + priceNumber(item.price), 0);
+      $("pricedCount").textContent = pricedItems.length;
+      $("priceTotal").textContent = total.toLocaleString("en-US", { style: "currency", currency: "USD" });
       if (!items.length) {
         host.innerHTML = '<div class="empty">Your wishlist is empty.</div>';
         return;
