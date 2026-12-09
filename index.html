@@ -151,7 +151,7 @@
       <div class="heading-row">
         <div>
           <h1>My Wishlist</h1>
-          <div class="subheading">Saved favorites, prices, and delivery details in one place.</div>
+          <div class="subheading">Saved favorites and prices in one place.</div>
         </div>
         <div class="toolbar">
           <div class="top-subtitle" aria-label="Read-only wishlist">🔒 Read-only wishlist</div>
@@ -166,7 +166,7 @@
           </div>
           <div class="list-controls">
             <label class="search-wrap" aria-label="Search wishlist">
-              <input class="search-input" id="searchInput" type="search" placeholder="Search items, sellers, or notes" />
+              <input class="search-input" id="searchInput" type="search" placeholder="Search items or notes" />
             </label>
             <select class="sort-select" id="sortSelect" aria-label="Sort wishlist">
               <option value="original">Original order</option>
@@ -182,14 +182,14 @@
             <h3>Wishlist value</h3>
             <div class="total-row">
               <span class="total-label">Known-item total</span>
-              <strong class="price-total" id="priceTotal">$913.48</strong>
+              <strong class="price-total" id="priceTotal">$214.48</strong>
             </div>
-            <div class="side-stat"><span>Items with prices</span><strong id="pricedCount">4</strong></div>
+            <div class="side-stat"><span>Items with prices</span><strong id="pricedCount">3</strong></div>
           </section>
           <section class="panel side-card">
             <h3>List overview</h3>
             <div class="side-stat"><span>Items saved</span><strong id="overviewCount">4</strong></div>
-            <div class="side-stat"><span>Low stock notices</span><strong id="lowStockCount">1</strong></div>
+            <div class="side-stat"><span>Product images</span><strong id="imageCount">4</strong></div>
             <div class="side-stat"><span>List type</span><strong>Read-only</strong></div>
           </section>
           <section class="panel side-card">
@@ -220,11 +220,11 @@
         productUrl: "https://www.amazon.com/s?k=Bach+Trumpet+Mouthpiece+3C",
         price: "$69.50",
         image: "https://m.media-amazon.com/images/I/61yvrZKcynL._AC_SL1500_.jpg",
-        stock: "Only 18 left in stock — order soon.",
-        seller: "Alto Music",
-        sellerUrl: "https://www.amazon.com/gp/help/seller/at-a-glance.html/ref=ox_sc_seller_act_1?seller=A2QIWAU5KJ023X",
-        delivery: "FREE delivery Fri, Dec 11",
-        notes: "Gift options not available. Learn more: https://www.amazon.com/gp/help/customer/display.html?pop-up=1&nodeId=200894930"
+        stock: "",
+        seller: "",
+        sellerUrl: "",
+        delivery: "",
+        notes: ""
       },
       {
         id: "starter-2",
@@ -232,10 +232,10 @@
         productUrl: "https://www.amazon.com/s?k=PAMPET+Plastic+Bb+Trumpet+Standard+Trumpet+Set",
         price: "$72.99",
         image: "https://m.media-amazon.com/images/I/71JWVecOLaL._AC_SL1500_.jpg",
-        stock: "In Stock",
-        seller: "PAMPET",
+        stock: "",
+        seller: "",
         sellerUrl: "",
-        delivery: "FREE delivery Thu, Dec 10 available at checkout. Order within 2 hrs 46 mins",
+        delivery: "",
         notes: ""
       },
       {
@@ -245,22 +245,22 @@
         price: "$71.99",
         image: "https://m.media-amazon.com/images/I/61CNj2jhy5L._AC_SY450_.jpg",
         stock: "",
-        seller: "Amazon",
+        seller: "",
         sellerUrl: "",
         delivery: "",
         notes: ""
       },
       {
-        id: "starter-5",
-        name: "Apple MacBook Neo - 13-inch Laptop - A18 Pro Chip with 6-Core CPU and 5-Core GPU - 8GB Memory - 256GB SSD - Indigo",
-        productUrl: "https://www.bestbuy.com/product/apple-macbook-neo-13-inch-laptop-a18-pro-chip-with-6core-cpu-and-5core-gpu-8gb-memory-256gb-ssd-indigo/JJGCQYXRYZ",
-        price: "$699.00",
-        image: "https://pisces.bbystatic.com/image2/BestBuy_US/images/products/4a7b5078-44aa-4bec-91d1-a2d3b0ad6b86.jpg;maxHeight=1920;maxWidth=900?format=webp",
-        stock: "In Stock",
-        seller: "Best Buy",
-        sellerUrl: "https://www.bestbuy.com/",
+        id: "starter-4",
+        name: "Clarinet",
+        productUrl: "https://www.amazon.com/dp/B00CWY19TS?plpRedirect=mhFallback&ref=clp_hp_h_pc",
+        price: "",
+        image: "https://images-na.ssl-images-amazon.com/images/P/B00CWY19TS.01.L.jpg",
+        stock: "",
+        seller: "",
+        sellerUrl: "",
         delivery: "",
-        notes: "Indigo"
+        notes: ""
       }
     ];
 
@@ -316,7 +316,7 @@
       const host = $("items");
       $("itemCount").textContent = `${items.length} ${items.length === 1 ? "item" : "items"}`;
       $("overviewCount").textContent = items.length;
-      $("lowStockCount").textContent = items.filter(item => /left in stock/i.test(item.stock || "")).length;
+      $("imageCount").textContent = items.filter(item => item.image).length;
       const pricedItems = items.filter(item => priceNumber(item.price) !== Number.MAX_SAFE_INTEGER);
       const total = pricedItems.reduce((sum, item) => sum + priceNumber(item.price), 0);
       $("pricedCount").textContent = pricedItems.length;
@@ -327,7 +327,7 @@
       }
       const query = ($("searchInput")?.value || "").trim().toLowerCase();
       let visibleItems = query
-        ? items.filter(item => [item.name, item.seller, item.delivery, item.notes, item.stock, item.price]
+        ? items.filter(item => [item.name, item.notes, item.price]
             .some(value => String(value || "").toLowerCase().includes(query)))
         : [...items];
       const sort = $("sortSelect")?.value || "original";
@@ -339,20 +339,13 @@
         return;
       }
       host.innerHTML = visibleItems.map(item => {
-        const low = /left in stock/i.test(item.stock || "");
         const image = item.image
           ? `<div class="product-image"><img src="${safeText(item.image)}" alt="${safeText(item.name)}" onerror="this.parentElement.textContent='Image could not be loaded'" /></div>`
           : `<div class="product-image">Product image<br>not added</div>`;
-        const seller = item.seller
-          ? `<div class="seller">Shipped from: ${item.sellerUrl ? `<a href="${safeText(item.sellerUrl)}" target="_blank" rel="noopener">${safeText(item.seller)}</a>` : safeText(item.seller)}</div>`
-          : "";
         return `<article class="item">
           ${image}
           <div class="item-main">
             <h3 class="item-title"><a class="text-link" href="${safeText(item.productUrl)}" target="_blank" rel="noopener noreferrer">${safeText(item.name)}</a></h3>
-            <div class="stock ${low ? "low" : ""}">${safeText(item.stock || "Stock status not provided")}</div>
-            ${seller}
-            <div class="delivery">${safeText(item.delivery || "Delivery details not provided")}</div>
             ${item.notes ? `<div class="gift">${safeText(item.notes)}</div>` : ""}
           </div>
           <div class="item-price">
